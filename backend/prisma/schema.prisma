@@ -17,7 +17,7 @@ model TimeEntry {
   id          Int      @id @default(autoincrement())
   date        DateTime
   project     String
-  hours       Float
+  minutes     Int
   description String
   createdAt   DateTime @default(now())
 }
