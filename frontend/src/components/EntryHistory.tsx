@@ -1,12 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { getEntries, TimeEntry } from "../api/entries";
 import { formatMinutes } from "../utils/time";
-import { handleDeleteEntry, handleEditEntry, handleSaveEdit } from "../utils/handles";
+import { handleDeleteEntry } from "../utils/handles";
 
 export const EntryHistory: React.FC = () => {
   const [entries, setEntries] = useState<TimeEntry[]>([]);
-  const [editingId, setEditingId] = useState<number | null>(null);
-  const [editData, setEditData] = useState<Partial<TimeEntry>>({});
 
     const fetchEntries = async () => {
         const data = await getEntries();
@@ -27,12 +25,12 @@ export const EntryHistory: React.FC = () => {
         <div>
             {Object.entries(grouped).map(([date, items]) => (
                 <div key={date}>
-                    <h3>{date}</h3>
+                  <h3>{new Date(date).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}</h3>
+
                     <ul>
                         {items.map(e => (
                             <li key={e.id}>
                                 {e.project} — {formatMinutes(e.minutes)} — {e.description}
-                                <button onClick={() => handleEditEntry(e, setEditingId, setEditData)}>Edit</button>
                                 <button onClick={() => handleDeleteEntry(e.id!, fetchEntries)}>Delete</button>
                             </li>
                         ))}
