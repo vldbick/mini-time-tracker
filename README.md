@@ -1,7 +1,3 @@
-Вот аккуратный **README на английском**, полностью отражающий твой проект:
-
----
-
 # Mini Time Tracker
 
 **Mini Time Tracker** is a simple time-tracking application. It allows you to create, view, and delete time entries for different projects.
