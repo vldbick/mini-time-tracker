@@ -51,4 +51,34 @@ app.post("/entries", async (req, res) => {
   }
 });
 
+// PUT редактирование записи
+app.put("/entries/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { date, project, minutes, description } = req.body;
+
+    const entry = await prisma.timeEntry.update({
+      where: { id: Number(id) },
+      data: { date, project, minutes, description },
+    });
+
+    res.json(entry);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Failed to update entry" });
+  }
+});
+
+// DELETE запись
+app.delete("/entries/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+    await prisma.timeEntry.delete({ where: { id: Number(id) } });
+    res.json({ success: true });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Failed to delete entry" });
+  }
+});
+
 export default app;
